@@ -1,0 +1,13 @@
+# APIキーや秘密情報を含むファイルを除外する
+
+# Cursor MCP設定（APIキーが含まれる）
+.cursor/mcp.json
+
+# ログインメモ
+LINE_HARNESS_LOGIN.md
+
+# wranglerキャッシュ
+.wrangler/
+
+# Node.js
+node_modules/

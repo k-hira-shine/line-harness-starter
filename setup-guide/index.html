@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINE Harness セットアップガイド</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif; background: #0f1117; color: #e2e8f0; line-height: 1.6; }
+  .container { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  h2 { font-size: 18px; font-weight: 600; margin-bottom: 12px; }
+  h3 { font-size: 14px; font-weight: 600; color: #94a3b8; margin-bottom: 10px; }
+  .subtitle { color: #64748b; font-size: 14px; margin-bottom: 32px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #94a3b8; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .divider { border: none; border-top: 1px solid #1e293b; margin: 28px 0; }
+  .phase { margin-bottom: 28px; }
+  .phase-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .phase-bar { width: 4px; height: 20px; border-radius: 2px; flex-shrink: 0; }
+  .phase-title { font-size: 15px; font-weight: 600; }
+  .steps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 600px) { .steps-grid { grid-template-columns: 1fr; } }
+  .step-card { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; background: #1e293b; border-radius: 8px; }
+  .step-num { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; flex-shrink: 0; margin-top: 2px; }
+  .step-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .step-desc { font-size: 12px; color: #94a3b8; }
+  .trouble-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 600px) { .trouble-grid { grid-template-columns: 1fr; } }
+  .trouble-card { padding: 10px 12px; background: #1e293b; border-radius: 8px; }
+  .trouble-title { font-size: 13px; font-weight: 600; font-family: monospace; color: #fbbf24; margin-bottom: 4px; }
+  .trouble-fix { font-size: 12px; color: #94a3b8; }
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  @media (max-width: 600px) { .features-grid { grid-template-columns: 1fr 1fr; } }
+  .feature-card { padding: 10px 14px; background: #1e293b; border-radius: 8px; }
+  .feature-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .feature-desc { font-size: 12px; color: #94a3b8; }
+  .notice { font-size: 12px; color: #475569; margin-top: 8px; }
+  .time-badge { display: inline-block; background: #1e293b; color: #64748b; font-size: 12px; padding: 4px 10px; border-radius: 20px; margin-bottom: 28px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>LINE Harness セットアップガイド</h1>
+  <p class="subtitle">全 19 ステップ</p>
+  <div class="time-badge">所要時間：約 1〜2 時間（アカウント作成含む）</div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#6b7280"></div>準備</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f97316"></div>Cloudflare</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div>LINE</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div>インストール</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#8b5cf6"></div>管理画面 &amp; Cursor</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 準備 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-bar" style="background:#6b7280"></div>
+      <span class="phase-title">準備</span>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num" style="background:#6b7280">1</div>
+        <div><div class="step-title">ツールの確認</div><div class="step-desc">Git / Node.js / npm がインストール済みか確認</div></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#6b7280">2</div>
+        <div><div class="step-title">作業フォルダ作成</div><div class="step-desc">~/LINE_Harness フォルダを作成</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cloudflare -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-bar" style="background:#f97316"></div>
+      <span class="phase-title">Cloudflare</span>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num" style="background:#f97316">3</div>
+        <div><div class="step-title">アカウント作成</div><div class="step-desc">cloudflare.com に登録（無料）</div></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#f97316">4</div>
+        <div><div class="step-title">R2 有効化</div><div class="step-desc">クレカ登録して R2 Object Storage を有効化</div></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#f97316">5</div>
+        <div><div class="step-title">サブドメイン登録</div><div class="step-desc">Workers &amp; Pages で workers.dev サブドメインを取得</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINE -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-bar" style="background:#22c55e"></div>
+      <span class="phase-title">LINE</span>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num" style="background:#22c55e">6</div>
+        <div><div class="step-title">LINE 公式アカウント作成</div><div class="step-desc">manager.line.biz でアカウント作成・Basic ID を控える</div></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#22c55e">7</div>
+        <div><div class="step-title">Messaging API 有効化</div><div class="step-desc">Channel ID / secret / access token を取得</div></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#22c55e">8</div>
+        <div><div class="step-title">LINE Login チャネル作成</div><div class="step-desc">LINE Developers で LINE Login チャネルを作成・公開</div></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#22c55e">9</div>
+        <div><div class="step-title">LIFF アプリ作成</div><div class="step-desc">LIFF タブから追加・LIFF ID を控える</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- インストール -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-bar" style="background:#3b82f6"></div>
+      <span class="phase-title">インストール</span>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num" style="background:#3b82f6">10</div>
+        <div><div class="step-title">LINE Harness インストール</div><div class="step-desc">npx create-line-harness@latest を実行・情報を入力</div></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#3b82f6">11</div>
+        <div><div class="step-title">完了情報を控える</div><div class="step-desc">Worker URL / 管理画面 URL / API Key をメモ</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINE 最終設定 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-bar" style="background:#22c55e"></div>
+      <span class="phase-title">LINE 最終設定</span>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num" style="background:#22c55e">12</div>
+        <div><div class="step-title">応答設定</div><div class="step-desc">Webhook: オン／チャット・自動応答: オフ</div></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#22c55e">13</div>
+        <div><div class="step-title">Webhook URL 設定</div><div class="step-desc">LINE Official Account Manager に /webhook を設定</div></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#22c55e">14</div>
+        <div><div class="step-title">コールバック URL 設定</div><div class="step-desc">LINE Developers に /auth/callback を設定</div></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#22c55e">15</div>
+        <div><div class="step-title">LIFF エンドポイント更新</div><div class="step-desc">LIFF アプリの URL を本番 URL に変更</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 管理画面 & Cursor -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-bar" style="background:#8b5cf6"></div>
+      <span class="phase-title">管理画面 &amp; Cursor</span>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num" style="background:#8b5cf6">16</div>
+        <div><div class="step-title">管理画面ログイン</div><div class="step-desc">pages.dev の URL に API Key でログイン</div></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#8b5cf6">17</div>
+        <div><div class="step-title">LINE アカウント登録</div><div class="step-desc">設定 → LINE アカウント → アカウント追加</div></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#8b5cf6">18</div>
+        <div><div class="step-title">動作確認</div><div class="step-desc">スマホで友だち追加・メッセージ送受信を確認</div></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#8b5cf6">19</div>
+        <div><div class="step-title">Cursor MCP 設定</div><div class="step-desc">.cursor/mcp.json を作成してトグルをオン</div></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <h2>よくあるトラブル</h2>
+  <div class="trouble-grid" style="margin-bottom:28px;">
+    <div class="trouble-card">
+      <div class="trouble-title">spawn pnpm ENOENT</div>
+      <div class="trouble-fix">sudo corepack enable pnpm を実行してから再インストール</div>
+    </div>
+    <div class="trouble-card">
+      <div class="trouble-title">Webhook 検証が失敗する</div>
+      <div class="trouble-fix">Worker URL のタイポ確認・DNS 反映を数分待つ</div>
+    </div>
+    <div class="trouble-card">
+      <div class="trouble-title">QR 読み取り後に止まる</div>
+      <div class="trouble-fix">LIFF エンドポイント URL・コールバック URL を再確認</div>
+    </div>
+    <div class="trouble-card">
+      <div class="trouble-title">Token exchange failed</div>
+      <div class="trouble-fix">npx wrangler secret put LINE_LOGIN_CHANNEL_SECRET を実行</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <h2 style="margin-bottom:12px;">完成後にできること</h2>
+  <div class="features-grid">
+    <div class="feature-card"><div class="feature-title">一斉配信</div><div class="feature-desc">全友達または特定タグへ配信</div></div>
+    <div class="feature-card"><div class="feature-title">シナリオ自動化</div><div class="feature-desc">キーワード反応・ステップ配信</div></div>
+    <div class="feature-card"><div class="feature-title">Cursor から操作</div><div class="feature-desc">日本語で指示するだけで実行</div></div>
+    <div class="feature-card"><div class="feature-title">友達リスト管理</div><div class="feature-desc">タグ・メタデータで分類</div></div>
+    <div class="feature-card"><div class="feature-title">チーム共有</div><div class="feature-desc">API Key を渡すだけで複数人利用</div></div>
+    <div class="feature-card"><div class="feature-title">複数アカウント</div><div class="feature-desc">店舗・サービスごとに追加可能</div></div>
+  </div>
+
+  <p class="notice">※ API Key / Channel secret / Access Token は他人に渡さないこと。</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+---
+description: LINE Harness をゼロから構築するセットアップ手順。「LINE Harness をセットアップして」と言われたらこのルールに従って進める。
+alwaysApply: false
+---
+
+# LINE Harness セットアップ手順
+
+ユーザーから「LINE Harness をセットアップして」「LINE Harness を導入して」と言われたら、以下の手順を **1ステップずつ確認しながら** 進める。次のステップに進む前に必ずユーザーの確認を取ること。
+
+## 前提確認
+
+まず以下をターミナルで確認する：
+
+```bash
+git --version && node --version && npm --version
+```
+
+すべて表示されれば OK。なければインストールを案内する。
+
+## ステップ順序
+
+### STEP 1 - Cloudflare アカウント
+- https://cloudflare.com/ でアカウント作成（未作成の場合）
+- `npx wrangler login` でログイン
+
+### STEP 2 - Cloudflare R2 有効化
+- Dashboard → Storage & databases → R2 Object Storage → Activate
+- クレカ登録が必要（無料枠内なら課金なし）
+
+### STEP 3 - workers.dev サブドメイン登録
+- Dashboard → Workers & Pages でサブドメインを登録
+- **個人名・本名は入れないよう注意する**
+
+### STEP 4 - LINE 公式アカウント作成
+- https://manager.line.biz/ でアカウント作成
+- Basic ID（@から始まる）を控える
+
+### STEP 5 - Messaging API 有効化
+- LINE Official Account Manager → 設定 → Messaging API → 有効化
+- 以下を控える：Channel ID / Channel secret / Channel access token（長期）
+
+### STEP 6 - LINE Login チャネル作成
+- https://developers.line.biz/ → 同プロバイダー内で LINE Login チャネルを新規作成
+- チャネル状態を「公開済み」にする
+- 以下を控える：Channel ID / Channel secret
+
+### STEP 7 - LIFF アプリ作成
+- LINE Login チャネル → LIFF タブ → 追加
+- サイズ: Full / Scope: openid, profile, chat_message.write / 友だち追加: On (Aggressive)
+- エンドポイント URL は仮で `https://example.com` と入力
+- LIFF ID を控える
+
+### STEP 8 - LINE Harness インストール
+```bash
+mkdir ~/LINE_Harness && cd ~/LINE_Harness
+npx create-line-harness@latest
+```
+- pnpm エラーが出たら `sudo corepack enable pnpm` を実行してから再実行
+- 対話形式で STEP 1〜7 の情報を入力する
+
+### STEP 9 - インストール完了後に控える情報
+- Worker URL
+- 管理画面 URL（pages.dev）
+- API Key（**安全な場所にメモ。後から確認不可**）
+
+### STEP 10 - LINE 応答設定
+LINE Official Account Manager → 設定 → 応答設定：
+- チャット: オフ / あいさつメッセージ: オフ / Webhook: オン / 応答メッセージ: オフ
+
+### STEP 11 - URL の設定（3箇所）
+以下の URL を各サービスに設定する（`（Worker URL）` は STEP 9 で控えた値）：
+
+| 設定場所 | 項目 | 値 |
+|---------|------|----|
+| LINE Official Account Manager → Messaging API | Webhook URL | `（Worker URL）/webhook` |
+| LINE Developers → LINE Login → LINEログイン設定 | コールバック URL | `（Worker URL）/auth/callback` |
+| LINE Developers → LINE Login → LIFF | エンドポイント URL | `（Worker URL）/liff?id=（LIFF ID）` |
+
+### STEP 12 - 管理画面でアカウント登録
+1. 管理画面 URL をブラウザで開く
+2. API Key でログイン
+3. 設定 → LINE アカウント → アカウント追加
+4. Channel ID / secret / access token / Basic ID を入力
+
+### STEP 13 - 動作確認
+- スマホの LINE で公式アカウントを友だち追加
+- メッセージを送信 → 管理画面に届くか確認
+- 管理画面から返信 → スマホに届くか確認
+
+### STEP 14 - Cursor MCP 設定
+`.cursor/mcp.json` を作成する：
+
+```json
+{
+  "mcpServers": {
+    "line-harness": {
+      "command": "npx",
+      "args": ["-y", "@line-harness/mcp-server@latest"],
+      "env": {
+        "LINE_HARNESS_API_URL": "（Worker URL）",
+        "LINE_HARNESS_API_KEY": "（API Key）"
+      }
+    }
+  }
+}
+```
+
+Cursor Settings → Tools & MCPs → line-harness のトグルをオン → `29 tools enabled` と表示されれば完了。
+
+## 注意事項
+
+- API Key / Channel secret / Access Token は他人に渡さない・Git にコミットしない
+- `.cursor/mcp.json` は `.gitignore` に追加する
+- Cloudflare R2 は無料枠を超えると課金される
+- セットアップ中にエラーが出たら `LINE_HARNESS_SETUP_HISTORY.md` を参照する
